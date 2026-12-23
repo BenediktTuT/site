@@ -1,0 +1,550 @@
+{
+  "as_of": "2025-12-31",
+  "records": {
+    "records": 184650,
+    "usable": 6687,
+    "excluded": [
+      {
+        "label": "No square footage on record",
+        "rows": 160187
+      },
+      {
+        "label": "Price of $10,000 or less",
+        "rows": 8760
+      },
+      {
+        "label": "Several lots sold at one price",
+        "rows": 1891
+      },
+      {
+        "label": "Single condo unit",
+        "rows": 5284
+      },
+      {
+        "label": "Under $100 per sqft",
+        "rows": 1702
+      },
+      {
+        "label": "Extreme price per sqft",
+        "rows": 139
+      }
+    ]
+  },
+  "scores": {
+    "n_test": 623,
+    "median_error": {
+      "naive": 0.4727,
+      "comps": 0.3346,
+      "model": 0.2823
+    },
+    "within_20": 0.369,
+    "off_by_half": 0.242,
+    "closer_than_comps": 0.586,
+    "by_class": [
+      {
+        "asset_class": "multifamily",
+        "n": 256,
+        "model": 0.2887,
+        "comps": 0.387
+      },
+      {
+        "asset_class": "office",
+        "n": 66,
+        "model": 0.3204,
+        "comps": 0.3373
+      },
+      {
+        "asset_class": "retail",
+        "n": 40,
+        "model": 0.3083,
+        "comps": 0.4849
+      },
+      {
+        "asset_class": "small_residential",
+        "n": 218,
+        "model": 0.2364,
+        "comps": 0.2759
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "label": "location",
+      "move": 0.435
+    },
+    {
+      "label": "use",
+      "move": 0.226
+    },
+    {
+      "label": "size",
+      "move": 0.155
+    },
+    {
+      "label": "time",
+      "move": 0.095
+    },
+    {
+      "label": "age",
+      "move": 0.029
+    },
+    {
+      "label": "recent comps",
+      "move": 0.024
+    }
+  ],
+  "groups": [
+    {
+      "neighborhood": "Washington Heights Lower",
+      "asset_class": "small_residential",
+      "n": 6,
+      "vs_comps": -0.3111,
+      "median_ppsf": 482.0
+    },
+    {
+      "neighborhood": "Chinatown",
+      "asset_class": "multifamily",
+      "n": 5,
+      "vs_comps": -0.2706,
+      "median_ppsf": 234.0
+    },
+    {
+      "neighborhood": "Harlem-East",
+      "asset_class": "multifamily",
+      "n": 12,
+      "vs_comps": -0.2623,
+      "median_ppsf": 312.0
+    },
+    {
+      "neighborhood": "Washington Heights Upper",
+      "asset_class": "multifamily",
+      "n": 6,
+      "vs_comps": -0.2521,
+      "median_ppsf": 186.0
+    },
+    {
+      "neighborhood": "Harlem-Central",
+      "asset_class": "other",
+      "n": 5,
+      "vs_comps": -0.2461,
+      "median_ppsf": 176.0
+    },
+    {
+      "neighborhood": "Soho",
+      "asset_class": "office",
+      "n": 8,
+      "vs_comps": -0.2088,
+      "median_ppsf": 869.0
+    },
+    {
+      "neighborhood": "Washington Heights Lower",
+      "asset_class": "multifamily",
+      "n": 8,
+      "vs_comps": -0.1952,
+      "median_ppsf": 156.0
+    },
+    {
+      "neighborhood": "Harlem-East",
+      "asset_class": "small_residential",
+      "n": 6,
+      "vs_comps": -0.1936,
+      "median_ppsf": 544.0
+    },
+    {
+      "neighborhood": "Harlem-Central",
+      "asset_class": "retail",
+      "n": 5,
+      "vs_comps": -0.19,
+      "median_ppsf": 555.0
+    },
+    {
+      "neighborhood": "Upper West Side (79-96)",
+      "asset_class": "multifamily",
+      "n": 21,
+      "vs_comps": -0.1889,
+      "median_ppsf": 744.0
+    },
+    {
+      "neighborhood": "Harlem-Central",
+      "asset_class": "small_residential",
+      "n": 38,
+      "vs_comps": -0.0913,
+      "median_ppsf": 624.0
+    },
+    {
+      "neighborhood": "Upper East Side (59-79)",
+      "asset_class": "multifamily",
+      "n": 16,
+      "vs_comps": -0.0788,
+      "median_ppsf": 757.0
+    },
+    {
+      "neighborhood": "Upper East Side (59-79)",
+      "asset_class": "small_residential",
+      "n": 37,
+      "vs_comps": -0.0563,
+      "median_ppsf": 1764.0
+    },
+    {
+      "neighborhood": "Soho",
+      "asset_class": "multifamily",
+      "n": 7,
+      "vs_comps": -0.0489,
+      "median_ppsf": 1267.0
+    },
+    {
+      "neighborhood": "Murray Hill",
+      "asset_class": "multifamily",
+      "n": 10,
+      "vs_comps": -0.04,
+      "median_ppsf": 967.0
+    },
+    {
+      "neighborhood": "Lower East Side",
+      "asset_class": "multifamily",
+      "n": 10,
+      "vs_comps": -0.0316,
+      "median_ppsf": 664.0
+    },
+    {
+      "neighborhood": "Upper West Side (59-79)",
+      "asset_class": "small_residential",
+      "n": 10,
+      "vs_comps": -0.0311,
+      "median_ppsf": 1156.0
+    },
+    {
+      "neighborhood": "East Village",
+      "asset_class": "multifamily",
+      "n": 12,
+      "vs_comps": -0.0206,
+      "median_ppsf": 843.0
+    },
+    {
+      "neighborhood": "Greenwich Village-Central",
+      "asset_class": "multifamily",
+      "n": 9,
+      "vs_comps": -0.0196,
+      "median_ppsf": 779.0
+    },
+    {
+      "neighborhood": "Midtown East",
+      "asset_class": "small_residential",
+      "n": 5,
+      "vs_comps": -0.0106,
+      "median_ppsf": 1306.0
+    },
+    {
+      "neighborhood": "Upper West Side (79-96)",
+      "asset_class": "small_residential",
+      "n": 10,
+      "vs_comps": 0.0049,
+      "median_ppsf": 1610.0
+    },
+    {
+      "neighborhood": "Harlem-Central",
+      "asset_class": "multifamily",
+      "n": 19,
+      "vs_comps": 0.0058,
+      "median_ppsf": 477.0
+    },
+    {
+      "neighborhood": "Midtown Cbd",
+      "asset_class": "office",
+      "n": 10,
+      "vs_comps": 0.0084,
+      "median_ppsf": 599.0
+    },
+    {
+      "neighborhood": "Chelsea",
+      "asset_class": "multifamily",
+      "n": 6,
+      "vs_comps": 0.0114,
+      "median_ppsf": 1082.0
+    },
+    {
+      "neighborhood": "Greenwich Village-West",
+      "asset_class": "small_residential",
+      "n": 31,
+      "vs_comps": 0.0121,
+      "median_ppsf": 3130.0
+    },
+    {
+      "neighborhood": "Alphabet City",
+      "asset_class": "multifamily",
+      "n": 5,
+      "vs_comps": 0.0126,
+      "median_ppsf": 768.0
+    },
+    {
+      "neighborhood": "Harlem-Upper",
+      "asset_class": "small_residential",
+      "n": 12,
+      "vs_comps": 0.0251,
+      "median_ppsf": 634.0
+    },
+    {
+      "neighborhood": "Gramercy",
+      "asset_class": "multifamily",
+      "n": 9,
+      "vs_comps": 0.0465,
+      "median_ppsf": 1026.0
+    },
+    {
+      "neighborhood": "Upper East Side (79-96)",
+      "asset_class": "small_residential",
+      "n": 24,
+      "vs_comps": 0.0648,
+      "median_ppsf": 2333.0
+    },
+    {
+      "neighborhood": "Greenwich Village-West",
+      "asset_class": "multifamily",
+      "n": 21,
+      "vs_comps": 0.0654,
+      "median_ppsf": 1531.0
+    },
+    {
+      "neighborhood": "Fashion",
+      "asset_class": "office",
+      "n": 14,
+      "vs_comps": 0.0676,
+      "median_ppsf": 336.0
+    },
+    {
+      "neighborhood": "Chelsea",
+      "asset_class": "small_residential",
+      "n": 10,
+      "vs_comps": 0.0801,
+      "median_ppsf": 1623.0
+    },
+    {
+      "neighborhood": "Upper West Side (59-79)",
+      "asset_class": "multifamily",
+      "n": 11,
+      "vs_comps": 0.081,
+      "median_ppsf": 579.0
+    },
+    {
+      "neighborhood": "Clinton",
+      "asset_class": "multifamily",
+      "n": 5,
+      "vs_comps": 0.1072,
+      "median_ppsf": 664.0
+    },
+    {
+      "neighborhood": "Harlem-Upper",
+      "asset_class": "multifamily",
+      "n": 18,
+      "vs_comps": 0.1099,
+      "median_ppsf": 335.0
+    },
+    {
+      "neighborhood": "Tribeca",
+      "asset_class": "retail",
+      "n": 5,
+      "vs_comps": 0.1309,
+      "median_ppsf": 2129.0
+    },
+    {
+      "neighborhood": "Upper East Side (79-96)",
+      "asset_class": "multifamily",
+      "n": 18,
+      "vs_comps": 0.1393,
+      "median_ppsf": 580.0
+    },
+    {
+      "neighborhood": "Midtown West",
+      "asset_class": "office",
+      "n": 6,
+      "vs_comps": 0.2089,
+      "median_ppsf": 692.0
+    },
+    {
+      "neighborhood": "Greenwich Village-Central",
+      "asset_class": "small_residential",
+      "n": 6,
+      "vs_comps": 0.3735,
+      "median_ppsf": 3143.0
+    }
+  ],
+  "backtest": {
+    "years": [
+      2017,
+      2024
+    ],
+    "splits": 20,
+    "groups_per_split": 142,
+    "rank_corr": 0.116,
+    "ci95": [
+      0.005,
+      0.211
+    ],
+    "rank_corr_naive": 0.332
+  },
+  "city": {
+    "lots": 42065,
+    "size_m": [
+      5688,
+      23747
+    ],
+    "neighborhoods": [
+      {
+        "name": "Alphabet City",
+        "median_ppsf": 777
+      },
+      {
+        "name": "Chelsea",
+        "median_ppsf": 1136
+      },
+      {
+        "name": "Chinatown",
+        "median_ppsf": 693
+      },
+      {
+        "name": "Civic Center",
+        "median_ppsf": 870
+      },
+      {
+        "name": "Clinton",
+        "median_ppsf": 745
+      },
+      {
+        "name": "East Village",
+        "median_ppsf": 896
+      },
+      {
+        "name": "Fashion",
+        "median_ppsf": 849
+      },
+      {
+        "name": "Financial",
+        "median_ppsf": 656
+      },
+      {
+        "name": "Flatiron",
+        "median_ppsf": 925
+      },
+      {
+        "name": "Gramercy",
+        "median_ppsf": 1029
+      },
+      {
+        "name": "Greenwich Village-Central",
+        "median_ppsf": 1367
+      },
+      {
+        "name": "Greenwich Village-West",
+        "median_ppsf": 2315
+      },
+      {
+        "name": "Harlem-Central",
+        "median_ppsf": 577
+      },
+      {
+        "name": "Harlem-East",
+        "median_ppsf": 517
+      },
+      {
+        "name": "Harlem-Upper",
+        "median_ppsf": 492
+      },
+      {
+        "name": "Harlem-West",
+        "median_ppsf": 402
+      },
+      {
+        "name": "Inwood",
+        "median_ppsf": 326
+      },
+      {
+        "name": "Javits Center",
+        "median_ppsf": 984
+      },
+      {
+        "name": "Kips Bay",
+        "median_ppsf": 907
+      },
+      {
+        "name": "Little Italy",
+        "median_ppsf": 1051
+      },
+      {
+        "name": "Lower East Side",
+        "median_ppsf": 854
+      },
+      {
+        "name": "Manhattan Valley",
+        "median_ppsf": 615
+      },
+      {
+        "name": "Midtown Cbd",
+        "median_ppsf": 895
+      },
+      {
+        "name": "Midtown East",
+        "median_ppsf": 1063
+      },
+      {
+        "name": "Midtown West",
+        "median_ppsf": 845
+      },
+      {
+        "name": "Morningside Heights",
+        "median_ppsf": 591
+      },
+      {
+        "name": "Murray Hill",
+        "median_ppsf": 962
+      },
+      {
+        "name": "Roosevelt Island",
+        "median_ppsf": null
+      },
+      {
+        "name": "Soho",
+        "median_ppsf": 1345
+      },
+      {
+        "name": "Southbridge",
+        "median_ppsf": 913
+      },
+      {
+        "name": "Tribeca",
+        "median_ppsf": 1280
+      },
+      {
+        "name": "Upper East Side (59-79)",
+        "median_ppsf": 1588
+      },
+      {
+        "name": "Upper East Side (79-96)",
+        "median_ppsf": 1340
+      },
+      {
+        "name": "Upper East Side (96-110)",
+        "median_ppsf": null
+      },
+      {
+        "name": "Upper West Side (59-79)",
+        "median_ppsf": 964
+      },
+      {
+        "name": "Upper West Side (79-96)",
+        "median_ppsf": 1039
+      },
+      {
+        "name": "Upper West Side (96-116)",
+        "median_ppsf": 574
+      },
+      {
+        "name": "Washington Heights Lower",
+        "median_ppsf": 380
+      },
+      {
+        "name": "Washington Heights Upper",
+        "median_ppsf": 298
+      }
+    ]
+  }
+}

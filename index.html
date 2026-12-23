@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manhattan, priced from public records</title>
+<meta name="description" content="How far public sale and lot records get in pricing a Manhattan building, tested on 2025 sales.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="js/app.js" type="module"></script>
+</head>
+<body>
+<canvas id="city" aria-hidden="true"></canvas>
+<main>
+  <header class="hero" data-scene="hero">
+    <div class="panel">
+      <h1>Manhattan, priced from public records</h1>
+      <p class="lead">Every line is one of <span data-n="lots"></span> lots, as tall as its floors. Color is the median price per square foot in its neighborhood.</p>
+      <div id="scale" class="scale"></div>
+    </div>
+  </header>
+
+  <section class="sheet">
+    <div class="wrap">
+      <h2>Only <span data-n="share"></span> of the records can price a building</h2>
+      <p class="intro">Ten years of city sale records run through six checks. The dots split in the real proportions.</p>
+      <div id="flow" class="flow"><canvas aria-hidden="true"></canvas><ol id="steps"></ol></div>
+      <div class="split">
+        <div class="box" id="learn"><b data-n="ntrain"></b><span>building sales to learn from, 2016 to 2024</span></div>
+        <div class="box" id="exam"><b data-n="ntest"></b><span>sales from 2025 to test on, kept out of the training</span></div>
+        <div class="box result" id="ours"><b data-n="model"></b><span>typical miss of the model</span></div>
+        <div class="box result plain" id="theirs"><b data-n="comps"></b><span>typical miss of recent comps from the same neighborhood</span></div>
+        <svg id="wires" aria-hidden="true"></svg>
+      </div>
+      <p class="note"><span data-n="within20"></span> of the model's predictions land within 20% of the sale price, <span data-n="offhalf"></span> are off by more than half. Public records have no rents, leases or income, which is most of what sets a commercial price.</p>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap pair">
+      <div>
+        <h2>Ahead of comps in every large class</h2>
+        <p class="intro">Median error on 2025 sales. Further left is better.</p>
+        <div class="legend"><span><i class="dot model"></i>Model</span><span><i class="dot comps"></i>Comps</span></div>
+        <div id="classes" class="rows"></div>
+      </div>
+      <div>
+        <h2>Location moves the price most</h2>
+        <p class="intro">Average move in the predicted price per square foot.</p>
+        <div id="drivers" class="rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map" data-scene="map">
+    <div class="gap"></div>
+    <div class="panel">
+      <h2>Where 2025 sales landed against their comps</h2>
+      <p class="intro">Price per square foot in 2025 next to the 12 months before each sale. Groups with five or more sales, pulled toward zero when there are few.</p>
+      <div id="kinds" class="kinds" role="group" aria-label="Building type"></div>
+      <div class="legend"><span><i class="bar below"></i>Below comps</span><span><i class="bar above"></i>Above comps</span></div>
+      <div id="groups" class="rows"></div>
+      <p class="note">This describes 2025, it isn't a forecast. From <span data-n="btyears"></span>, groups below their comps did only slightly better the year after: rank correlation <span data-n="rho"></span>, 95% interval <span data-n="rhoci"></span>. That is too weak to act on.</p>
+    </div>
+  </section>
+
+  <footer class="sheet">
+    <div class="wrap">
+      <p>Data: NYC Department of Finance annualized sales and PLUTO lot data, through <span data-n="asof"></span>. The model is gradient boosting on log price per square foot, trained on sales before 2025. Heights are exaggerated. Not investment advice.</p>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

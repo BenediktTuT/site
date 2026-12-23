@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light;
+  --ink: #0b1a24;
+  --soft: #55656f;
+  --rule: #dfe5e8;
+  --wash: #f2f5f6;
+  --deep: #0b2a3a;
+  --petrol: #125f6b;
+  --teal: #12a594;
+  --steel: #8a99a3;
+  --head: "DIN Alternate", "Bahnschrift", "Avenir Next", "Inter Display", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: #fff; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 "Avenir Next", "Segoe UI", Inter, system-ui, sans-serif; }
+
+#city { position: fixed; inset: 0; width: 100%; height: 100%; transition: opacity .5s; }
+main { position: relative; }
+
+h1, h2 { font-family: var(--head); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(44px, 6.3vw, 92px); line-height: .94; }
+h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.02; margin-bottom: 14px; }
+p { margin: 0 0 18px; max-width: 62ch; }
+.lead { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45; max-width: 34ch; margin: 26px 0 28px; }
+.intro { color: var(--soft); margin-bottom: 30px; }
+.note { color: var(--soft); font-size: 15px; }
+
+.hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 40px clamp(20px, 6vw, 96px); }
+.hero .panel { max-width: min(600px, 44vw); }
+.scale { max-width: 320px; font-size: 14px; color: var(--soft); }
+.scale i { display: block; height: 10px; border-radius: 5px; margin-bottom: 6px; }
+.scale div { display: flex; justify-content: space-between; }
+
+.sheet { background: #fff; position: relative; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 110px clamp(20px, 4vw, 40px); }
+.sheet + .sheet .wrap { padding-top: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px clamp(40px, 7vw, 96px); }
+.pair h2 { font-size: clamp(26px, 2.7vw, 36px); }
+
+.flow { position: relative; }
+.flow canvas { position: absolute; left: 0; top: 0; width: 46%; height: 100%; }
+.flow ol { list-style: none; margin: 0; padding: 0 0 0 48%; }
+.flow li { height: 92px; display: flex; flex-direction: column; justify-content: center; }
+.flow li b { font: 700 30px/1 var(--head); font-variant-numeric: tabular-nums; }
+.flow li span { color: var(--soft); }
+.flow li.end b { font-size: 46px; }
+.flow li.end span { color: var(--ink); }
+
+.split { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 84px 12%; margin: 0 0 44px; padding-top: 84px; }
+.split svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.split path { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; animation: run 1s linear infinite; }
+.split path.plain { stroke: var(--steel); }
+@keyframes run { to { stroke-dashoffset: -11; } }
+.box { border: 1.5px solid var(--ink); border-radius: 14px; padding: 20px 22px; background: #fff; z-index: 1; }
+.box b { display: block; font: 700 40px/1 var(--head); margin-bottom: 8px; }
+.box span { color: var(--soft); display: block; line-height: 1.35; }
+.box.result { background: var(--deep); border-color: var(--deep); color: #fff; }
+.box.result span { color: #fff; }
+.box.result b { font-size: clamp(56px, 8vw, 96px); }
+.box.plain { background: var(--wash); border-color: var(--wash); color: var(--ink); }
+.box.plain span { color: var(--soft); }
+
+.legend { display: flex; gap: 22px; font-size: 15px; color: var(--soft); margin-bottom: 12px; }
+.legend i { display: inline-block; margin-right: 7px; }
+i.dot { width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; }
+i.bar { width: 16px; height: 10px; border-radius: 3px; }
+.model { background: var(--teal); }
+.comps { background: #fff; box-shadow: inset 0 0 0 2.5px var(--steel); }
+.below { background: var(--deep); }
+.above { background: var(--teal); }
+
+.row { display: grid; grid-template-columns: 168px 1fr 92px; gap: 14px; align-items: center; min-height: 38px; border-radius: 8px; padding: 0 8px; margin: 0 -8px; }
+#classes .row { min-height: 60px; }
+.name { line-height: 1.2; }
+.name small { display: block; color: var(--soft); font-size: 13px; }
+.val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plot { position: relative; height: 18px; }
+.plot .line { position: absolute; top: 8px; height: 2px; background: #cbd4d9; }
+.plot .dot { position: absolute; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; }
+.plot .fill { position: absolute; top: 1px; height: 16px; border-radius: 0 5px 5px 0; transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .1, 1); }
+.plot .fill.below { border-radius: 5px 0 0 5px; transform-origin: right; }
+.plot .zero { position: absolute; left: 50%; top: -10px; bottom: -10px; width: 1px; background: #b4c0c6; }
+.wait .fill { transform: scaleX(0); }
+
+.map { position: relative; display: grid; grid-template-columns: 1fr min(540px, 50vw); }
+.map .panel { background: #fff; padding: 110px clamp(20px, 4vw, 56px) 90px 24px; }
+.map h2 { font-size: clamp(28px, 3vw, 40px); }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.kinds button { font: inherit; font-size: 15px; color: var(--ink); background: var(--wash); border: 0; border-radius: 999px; padding: 8px 15px; cursor: pointer; }
+.kinds button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+button:focus-visible, .row:focus-visible { outline: 2.5px solid var(--teal); outline-offset: 2px; }
+#groups .row { grid-template-columns: 196px 1fr 56px; min-height: 32px; font-size: 16px; }
+#groups .row:hover, #groups .row:focus-visible { background: var(--wash); }
+
+footer { color: var(--soft); font-size: 15px; }
+footer .wrap { padding-top: 48px !important; padding-bottom: 72px; }
+
+@media (max-width: 760px) {
+  .hero { align-items: flex-start; padding-top: 56px; }
+  .hero .panel { max-width: none; }
+  .lead { margin: 18px 0 20px; }
+  .wrap { padding-top: 72px; padding-bottom: 72px; }
+  .pair { grid-template-columns: 1fr; }
+  .flow canvas { width: 40%; }
+  .flow ol { padding-left: 43%; }
+  .flow li { height: 86px; }
+  .flow li b { font-size: 24px; }
+  .flow li.end b { font-size: 36px; }
+  .split { gap: 64px 14px; padding-top: 64px; }
+  .box { padding: 14px; }
+  .box b { font-size: 28px; }
+  .box span { font-size: 15px; }
+  .row { grid-template-columns: 124px 1fr 56px; gap: 10px; }
+  #classes .val { white-space: normal; }
+  .map { display: block; }
+  .map .gap { height: 78vh; }
+  .map .panel { padding: 40px 20px 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split path { animation: none; }
+  .plot .fill { transition: none; }
+}
